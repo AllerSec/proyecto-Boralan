@@ -193,6 +193,8 @@ function partials(lang, pageKey) {
           <div class="footer__links">
             <a href="${d}/">${tr("Inicio", lang)}</a>
             <a href="${d}/servicios/">${tr("Servicios", lang)}</a>
+            <a href="${d}/servicios/poda-en-altura/">${tr("Poda en altura", lang)}</a>
+            <a href="${d}/servicios/tala-controlada/">${tr("Tala controlada", lang)}</a>
             <a href="${d}/nosotros/">${tr("Nosotros", lang)}</a>
             <a href="${d}/galeria/">${tr("Galería", lang)}</a>
             <a href="${d}/contacto/">${tr("Contacto", lang)}</a>
@@ -476,6 +478,56 @@ function breadcrumbLd(pageKey, lang) {
   return { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items };
 }
 
+/* Preguntas frecuentes VISIBLES de cada página de servicio (texto español exacto).
+   El FAQPage se genera traduciendo con el mismo diccionario que la página, así el
+   schema y lo que se ve coinciden siempre en los cuatro idiomas. */
+const SERVICE_FAQ = {
+  "servicios/poda-en-altura": [
+    ["¿Necesitáis cesta o grúa para podar?", "Para podar, normalmente no. Subimos al árbol con técnicas de trepa y trabajamos desde la copa. Así llegamos a sitios donde no entra la maquinaria y el trabajo sale más barato."],
+    ["¿Trabajáis en Bera y alrededores?", "Sí. Tenemos la base en Lesaka, así que Bera, Etxalar, Igantzi y el resto de Bortziri son nuestra zona de todos los días. También trabajamos en el resto de Navarra, Gipuzkoa y toda Euskal Herria."],
+    ["¿Os encargáis de retirar los restos de la poda o la tala?", "Sí, gestionamos los residuos de podas y talas y dejamos la zona limpia."],
+    ["¿Y si el árbol hay que quitarlo entero?", "Entonces es una tala controlada: lo desmontamos trozo a trozo desde arriba."]
+  ],
+  "servicios/tala-controlada": [
+    ["¿Podéis quitar un árbol pegado a una casa sin dañarla?", "Sí. Apeamos el árbol trozo a trozo desde arriba y bajamos cada corte con cuerda, protegiendo casas, vallados e instalaciones cercanas."],
+    ["¿Cuánto cuesta talar un árbol grande en altura?", "El coste depende de la altura, el entorno y la dificultad de acceso. Al trabajar por trepa y sin grúa, abaratamos el precio frente a la maquinaria pesada. Damos presupuesto sin compromiso."],
+    ["¿Trabajáis en Bera y alrededores?", "Sí. Tenemos la base en Lesaka, así que Bera, Etxalar, Igantzi y el resto de Bortziri son nuestra zona de todos los días. También trabajamos en el resto de Navarra, Gipuzkoa y toda Euskal Herria."],
+    ["¿Os encargáis de retirar los restos de la poda o la tala?", "Sí, gestionamos los residuos de podas y talas y dejamos la zona limpia."]
+  ]
+};
+function serviceFaqLd(pageKey, lang) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": SERVICE_FAQ[pageKey].map(([q, a]) => ({
+      "@type": "Question", "name": tr(q, lang),
+      "acceptedAnswer": { "@type": "Answer", "text": tr(a, lang) }
+    }))
+  };
+}
+
+/* WebPage de la página de servicio: une página, servicio y sitio, con la fecha
+   real de última modificación (señal de frescura para buscadores y motores de IA). */
+function serviceWebPageLd(pageKey, lang) {
+  const meta = (META[lang] && META[lang][pageKey]) || META.es[pageKey];
+  let modified;
+  try { modified = fs.statSync(path.join(process.cwd(), PAGES[pageKey])).mtime.toISOString().slice(0, 10); }
+  catch (e) { modified = new Date().toISOString().slice(0, 10); }
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${pageUrl(pageKey, lang)}#webpage`,
+    "url": pageUrl(pageKey, lang),
+    "name": meta.title,
+    "description": meta.desc,
+    "inLanguage": lang,
+    "isPartOf": { "@id": `${SITE}/#website` },
+    "about": { "@id": `${SITE}/${pageKey}/#service` },
+    "primaryImageOfPage": `${SITE}${SERVICE_PAGES[pageKey].image}`,
+    "dateModified": modified
+  };
+}
+
 // Service de una página propia de servicio (poda en altura, tala controlada)
 function servicePageLd(pageKey, lang) {
   const sp = SERVICE_PAGES[pageKey];
@@ -547,7 +599,9 @@ function businessLd(lang) {
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 43.2447, "longitude": -1.7019 },
     "sameAs": ["https://www.instagram.com/boralan04/", "https://www.tiktok.com/@boralan04"],
-    "knowsAbout": KNOWS[lang] || KNOWS.es
+    "knowsAbout": KNOWS[lang] || KNOWS.es,
+    "knowsLanguage": ["es", "eu", "fr", "en"],
+    "hasMap": "https://www.openstreetmap.org/?mlat=43.2447&mlon=-1.7019#map=14/43.2447/-1.7019"
   };
 }
 
@@ -652,7 +706,7 @@ function buildJsonLd(pageKey, lang) {
   } else if (pageKey === "servicios") {
     blocks = [breadcrumbLd("servicios", lang), faqLd(lang)];
   } else if (SERVICE_PAGES[pageKey]) {
-    blocks = [breadcrumbLd(pageKey, lang), servicePageLd(pageKey, lang)];
+    blocks = [breadcrumbLd(pageKey, lang), serviceWebPageLd(pageKey, lang), servicePageLd(pageKey, lang), serviceFaqLd(pageKey, lang)];
   } else if (pageKey === "nosotros") {
     blocks = [breadcrumbLd("nosotros", lang), organizationLd(lang)];
   } else if (pageKey === "contacto") {
@@ -676,6 +730,12 @@ function injectJsonLd(html, pageKey, lang) {
     html = html.replace(/<\/head>/, `${generated}\n</head>`);
   }
   return html;
+}
+
+/* meta robots para páginas indexables: permite fragmentos largos e imágenes grandes */
+function ensureRobots(html) {
+  if (/<meta name="robots"/.test(html)) return html;
+  return html.replace(/(\n\s*<meta name="author"[^>]*>)/, `$1\n  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">`);
 }
 
 /* genera bloque hreflang + canonical para una página */
@@ -709,6 +769,7 @@ function buildLangPage(srcFile, pageKey, lang) {
 
   // 3) <html lang>
   html = html.replace(/<html lang="[^"]*"/, `<html lang="${L.htmlLang}"`);
+  html = ensureRobots(html);
 
   // 4) traducir textos visibles
   html = translate(html, lang);
@@ -757,6 +818,7 @@ function buildEsPage(srcFile, pageKey) {
     html = html.replace(new RegExp(`(<a class="nav__link"[^>]*data-nav="${page}")`), `$1 aria-current="page"`);
   }
   html = html.replace(/<html lang="[^"]*"/, `<html lang="es"`);
+  html = ensureRobots(html);
 
   // structured data (JSON-LD) localizado en español (idempotente: borra y reinyecta)
   html = injectJsonLd(html, pageKey, "es");

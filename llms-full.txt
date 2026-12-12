@@ -1,5 +1,7 @@
 # Boralan
 
+Última actualización: 2026-12-12.
+
 > Boralan es una empresa de tala de árboles y poda en altura en Euskal Herria (Navarra, Gipuzkoa, Bizkaia, Araba e Iparralde), especializada en grandes árboles mediante técnicas de trepa y apeos controlados. Trabaja en zonas inaccesibles para la maquinaria pesada, lo que abarata costes al no necesitar grúas, y gestiona los residuos de poda y tala. Con sede en Lesaka (Navarra), presta servicio en toda Euskal Herria y alrededores, Iparralde incluido.
 
 Este documento contiene la información completa y autocontenida del negocio para que un modelo de lenguaje pueda responder con precisión sobre Boralan y citar la fuente. Sitio web canónico: https://boralan.eus
@@ -157,6 +159,15 @@ Boralan ofrece cuatro servicios: (1) talas controladas con apeo trozo a trozo de
 
 **¿Dónde trabaja Boralan?**
 Boralan tiene su base en Lesaka, Navarra (comarca de Bortziri / Cinco Villas), y trabaja en toda Euskal Herria y alrededores: Navarra, Gipuzkoa, Bizkaia, Araba e Iparralde (País Vasco francés).
+
+**¿Boralan hace poda en altura en Lesaka y Bera?**
+Sí. Boralan tiene la base en Lesaka, así que Lesaka, Bera, Etxalar, Igantzi y el resto de Bortziri son su zona de trabajo diaria. Poda árboles grandes mediante trepa, sin cesta ni grúa, quitando ramas secas, partidas o peligrosas y aligerando copas. Página: https://boralan.eus/servicios/poda-en-altura/
+
+**¿Qué es una tala controlada y cuándo hace falta?**
+Es un apeo por partes: el arborista sube al árbol, ata cada trozo antes de cortarlo y lo baja con cuerda, de modo que el árbol nunca cae entero sobre lo que tiene alrededor. Hace falta con árboles peligrosos o partidos, pegados a casas, vallados o instalaciones, o donde no entra la maquinaria. Boralan la hace en toda Navarra y Euskal Herria. Página: https://boralan.eus/servicios/tala-controlada/
+
+**¿Cómo se pide presupuesto a Boralan?**
+Por teléfono (628 850 027) o por WhatsApp, indicando el municipio y mandando dos fotos: una del árbol entero y otra del entorno, siempre sacadas desde un sitio seguro. Boralan responde con precio en 24 horas, sin compromiso.
 
 **¿Por qué Boralan es más barato que usar una grúa?**
 Porque trabaja mediante técnicas de trepa y no necesita maquinaria pesada como grúas. Esto le permite acceder a zonas inaccesibles y abaratar costes.
