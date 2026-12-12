@@ -851,9 +851,8 @@ const T = {
 /* Diciembre 2026: páginas propias de poda en altura y tala controlada, WhatsApp por
    servicio y textos de televisión, prensa, redes e imágenes que seguían en castellano. */
 Object.assign(T.eu, {
+  "Tala y poda de árboles donde no entra la maquinaria. Navarra, Gipuzkoa y toda Euskal Herria.": "Zuhaitzen inausketa eta mozketa makineria sartzen ez den lekuan. Nafarroa, Gipuzkoa eta Euskal Herri osoa.",
   "Poda en altura y tala controlada · Lesaka, Navarra": "Altuerako inausketa eta mozketa kontrolatua · Lesaka, Nafarroa",
-  "Trabajamos donde no entra la maquinaria": "Makineria sartzen ez den lekuan lan egiten dugu",
-  "Apeos controlados, trozo a trozo": "Apeo kontrolatuak, zatika",
   "Ver tala controlada": "Ikusi mozketa kontrolatua",
   "Ver poda en altura": "Ikusi altuerako inausketa",
   "Salimos en la televisión.": "Telebistan agertu gara.",
@@ -969,9 +968,8 @@ Object.assign(T.eu, {
   "Otro trabajo": "Beste lan bat"
 });
 Object.assign(T.fr, {
+  "Tala y poda de árboles donde no entra la maquinaria. Navarra, Gipuzkoa y toda Euskal Herria.": "Élagage et abattage d'arbres là où les machines n'entrent pas. Navarre, Guipuscoa et tout le Pays Basque.",
   "Poda en altura y tala controlada · Lesaka, Navarra": "Élagage en hauteur et abattage contrôlé · Lesaka, Navarre",
-  "Trabajamos donde no entra la maquinaria": "Nous intervenons là où les machines n'entrent pas",
-  "Apeos controlados, trozo a trozo": "Démontage contrôlé, morceau par morceau",
   "Ver tala controlada": "Voir l'abattage contrôlé",
   "Ver poda en altura": "Voir l'élagage en hauteur",
   "Salimos en la televisión.": "Nous sommes passés à la télévision.",
@@ -1087,9 +1085,8 @@ Object.assign(T.fr, {
   "Otro trabajo": "Autre travail"
 });
 Object.assign(T.en, {
+  "Tala y poda de árboles donde no entra la maquinaria. Navarra, Gipuzkoa y toda Euskal Herria.": "Tree pruning and felling where machinery can't get in. Navarre, Gipuzkoa and the whole Basque Country.",
   "Poda en altura y tala controlada · Lesaka, Navarra": "Pruning at height and controlled felling · Lesaka, Navarre",
-  "Trabajamos donde no entra la maquinaria": "We work where machinery can't get in",
-  "Apeos controlados, trozo a trozo": "Controlled dismantling, piece by piece",
   "Ver tala controlada": "See controlled felling",
   "Ver poda en altura": "See pruning at height",
   "Salimos en la televisión.": "We've been on TV.",
