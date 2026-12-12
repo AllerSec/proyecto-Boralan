@@ -24,8 +24,47 @@ for (const lang of Object.keys(LEGAL)) {
 const BASE = process.env.BASE_PATH !== undefined ? process.env.BASE_PATH : "";
 const SITE = "https://boralan.eus"; // dominio canónico para SEO (hreflang/og)
 
-const WA_MSG = encodeURIComponent("Hola, he visto vuestra web y quería pedir un presupuesto para un trabajo de poda o tala.");
-const WA_LINK = `https://wa.me/34628850027?text=${WA_MSG}`;
+/* WhatsApp: el mensaje inicial cambia según el servicio (general, poda, tala) y el
+   idioma, y pide el municipio y dos fotos (árbol entero + entorno). Los enlaces con
+   data-wa="general|poda|tala" se reescriben en cada build (applyWa), así que el
+   mensaje se edita solo aquí. */
+const WA_NUM = "34628850027";
+const WA_TEXT = {
+  es: {
+    general: "Hola, he visto vuestra web y quiero pedir presupuesto para un trabajo de poda o tala. Municipio: \nOs mando dos fotos: una del árbol entero y otra del entorno.",
+    poda: "Hola, quiero pedir presupuesto para una poda en altura. Municipio: \nOs mando dos fotos: una del árbol entero y otra del entorno.",
+    tala: "Hola, quiero pedir presupuesto para una tala controlada. Municipio: \nOs mando dos fotos: una del árbol entero y otra del entorno."
+  },
+  eu: {
+    general: "Kaixo, zuen webgunea ikusi dut eta inausketa edo mozketa lan baterako aurrekontua eskatu nahi nuke. Herria: \nBi argazki bidaliko dizkizuet: bata zuhaitz osoarena eta bestea ingurunearena.",
+    poda: "Kaixo, altuerako inausketa baterako aurrekontua eskatu nahi nuke. Herria: \nBi argazki bidaliko dizkizuet: bata zuhaitz osoarena eta bestea ingurunearena.",
+    tala: "Kaixo, mozketa kontrolatu baterako aurrekontua eskatu nahi nuke. Herria: \nBi argazki bidaliko dizkizuet: bata zuhaitz osoarena eta bestea ingurunearena."
+  },
+  fr: {
+    general: "Bonjour, j'ai vu votre site et je voudrais un devis pour un travail d'élagage ou d'abattage. Commune : \nJe vous envoie deux photos : l'arbre entier et ses abords.",
+    poda: "Bonjour, je voudrais un devis pour un élagage en hauteur. Commune : \nJe vous envoie deux photos : l'arbre entier et ses abords.",
+    tala: "Bonjour, je voudrais un devis pour un abattage contrôlé. Commune : \nJe vous envoie deux photos : l'arbre entier et ses abords."
+  },
+  en: {
+    general: "Hello, I've seen your website and I'd like a quote for a pruning or felling job. Town: \nI'm sending two photos: the whole tree and its surroundings.",
+    poda: "Hello, I'd like a quote for pruning at height. Town: \nI'm sending two photos: the whole tree and its surroundings.",
+    tala: "Hello, I'd like a quote for a controlled felling. Town: \nI'm sending two photos: the whole tree and its surroundings."
+  }
+};
+function waLink(lang, kind) {
+  const t = (WA_TEXT[lang] || WA_TEXT.es)[kind] || WA_TEXT.es.general;
+  return `https://wa.me/${WA_NUM}?text=${encodeURIComponent(t)}`;
+}
+/* reescribe el href de todo enlace marcado con data-wa="..." (idempotente) */
+function applyWa(html, lang) {
+  return html.replace(/data-wa="(\w+)" href="[^"]*"/g, (m, kind) => `data-wa="${kind}" href="${waLink(lang, kind)}"`);
+}
+/* qué mensaje de WhatsApp lleva el botón flotante en cada página */
+function waKindFor(pageKey) {
+  if (pageKey === "servicios/poda-en-altura") return "poda";
+  if (pageKey === "servicios/tala-controlada") return "tala";
+  return "general";
+}
 
 /* Google Analytics 4 con Consent Mode v2 (RGPD/EEE): todo denegado por defecto;
    analytics solo se activa si el usuario aceptó el aviso de cookies (localStorage).
@@ -55,6 +94,8 @@ const BRAND_MARK = `<img class="brand__mark" src="/assets/img/logo-mark-160.webp
 const PAGES = {
   "": "index.html",
   "servicios": "servicios/index.html",
+  "servicios/poda-en-altura": "servicios/poda-en-altura/index.html",
+  "servicios/tala-controlada": "servicios/tala-controlada/index.html",
   "nosotros": "nosotros/index.html",
   "galeria": "galeria/index.html",
   "contacto": "contacto/index.html",
@@ -183,7 +224,7 @@ function partials(lang, pageKey) {
   </footer>`,
 
     WHATSAPP: `
-  <a class="wa-float" href="${WA_LINK}" target="_blank" rel="noopener" aria-label="${tr("Escríbenos por WhatsApp", lang)}">
+  <a class="wa-float" data-wa="${waKindFor(pageKey)}" href="${waLink(lang, waKindFor(pageKey))}" target="_blank" rel="noopener" aria-label="${tr("Escríbenos por WhatsApp", lang)}">
     <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.7l8-2.1c2.3 1.3 5 1.9 7.7 1.9 8.6 0 15.6-7 15.6-15.6S24.6.4 16 .4zm0 28.5c-2.5 0-4.9-.7-7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a12.9 12.9 0 0 1-2-6.9C2.8 8.7 8.7 2.9 16 2.9S29.2 8.7 29.2 16 23.3 28.9 16 28.9zm7.2-9.6c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.6-.9-.7h-.7c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 2.9 0 1.7 1.2 3.4 1.4 3.6.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.2-.7-.4z"/></svg>
   </a>`,
 
@@ -282,6 +323,38 @@ const CRUMB = {
   eu: { inicio: "Hasiera", servicios: "Zerbitzuak", nosotros: "Gu", galeria: "Galeria", contacto: "Kontaktua" },
   fr: { inicio: "Accueil", servicios: "Services", nosotros: "À propos", galeria: "Galerie", contacto: "Contact" },
   en: { inicio: "Home", servicios: "Services", nosotros: "About", galeria: "Gallery", contacto: "Contact" }
+};
+CRUMB.es["servicios/poda-en-altura"] = "Poda en altura";
+CRUMB.eu["servicios/poda-en-altura"] = "Altuerako inausketa";
+CRUMB.fr["servicios/poda-en-altura"] = "Élagage en hauteur";
+CRUMB.en["servicios/poda-en-altura"] = "Pruning at height";
+CRUMB.es["servicios/tala-controlada"] = "Tala controlada";
+CRUMB.eu["servicios/tala-controlada"] = "Mozketa kontrolatua";
+CRUMB.fr["servicios/tala-controlada"] = "Abattage contrôlé";
+CRUMB.en["servicios/tala-controlada"] = "Controlled felling";
+
+/* Páginas propias de servicio: Service referido a la MISMA entidad #business */
+const SERVICE_PAGES = {
+  "servicios/poda-en-altura": {
+    image: "/assets/img/poda-altura-haya-doble-full.webp",
+    name: { es: "Poda en altura mediante trepa", eu: "Altuerako inausketa igoeraz", fr: "Élagage en hauteur par grimpe", en: "Pruning at height by climbing" },
+    desc: {
+      es: "Poda de árboles grandes en altura con técnicas de trepa, sin grúa ni cesta: ramas secas, partidas o peligrosas y copas que pesan sobre casas o caminos. Base en Lesaka (Navarra); trabajamos en Bera, Bortziri y toda Euskal Herria. Retirada de restos incluida.",
+      eu: "Zuhaitz handien inausketa altueran igoera-teknikekin, gururik eta saskirik gabe: adar lehorrak, hautsiak edo arriskutsuak eta etxe edo bideen gainean pisatzen duten adaburuak. Egoitza Lesakan (Nafarroa); Beran, Bortzirietan eta Euskal Herri osoan lan egiten dugu. Hondarrak jasotzea barne.",
+      fr: "Élagage de grands arbres en hauteur par techniques de grimpe, sans grue ni nacelle : branches sèches, cassées ou dangereuses et houppiers qui pèsent sur des maisons ou des chemins. Basés à Lesaka (Navarre) ; nous intervenons à Bera, dans le Bortziri et dans tout le Pays Basque. Évacuation des déchets incluse.",
+      en: "Pruning of large trees at height using climbing techniques, with no crane or cherry picker: dry, split or dangerous branches and crowns hanging over houses or paths. Based in Lesaka (Navarre); we work in Bera, Bortziri and across the Basque Country. Debris removal included."
+    }
+  },
+  "servicios/tala-controlada": {
+    image: "/assets/img/tala-junto-edificacion-full.webp",
+    name: { es: "Tala controlada de árboles", eu: "Zuhaitzen mozketa kontrolatua", fr: "Abattage contrôlé d'arbres", en: "Controlled tree felling" },
+    desc: {
+      es: "Tala de árboles grandes trozo a trozo desde arriba: cada corte se baja con cuerda, sin riesgo para casas, vallados o instalaciones. Para árboles peligrosos, pegados a edificios o donde no entra maquinaria. Base en Lesaka; trabajamos en toda Navarra y Euskal Herria.",
+      eu: "Zuhaitz handien mozketa goitik behera zatika: moztutako zati bakoitza sokaz jaisten da, etxe, hesi edo instalazioentzat arriskurik gabe. Zuhaitz arriskutsuetarako, eraikinei itsatsitakoetarako edo makineria sartzen ez den lekuetarako. Egoitza Lesakan; Nafarroa osoan eta Euskal Herrian lan egiten dugu.",
+      fr: "Abattage de grands arbres morceau par morceau depuis le haut : chaque coupe est descendue à la corde, sans risque pour les maisons, clôtures ou installations. Pour les arbres dangereux, collés à un bâtiment ou là où aucune machine n'accède. Basés à Lesaka ; nous intervenons dans toute la Navarre et le Pays Basque.",
+      en: "Felling of large trees piece by piece from the top: every cut is lowered on a rope, with no risk to houses, fences or installations. For dangerous trees, trees next to buildings or places machinery cannot reach. Based in Lesaka; we work across Navarre and the Basque Country."
+    }
+  }
 };
 
 // Descripción del negocio (LocalBusiness) por idioma
@@ -393,12 +466,35 @@ function ldScript(obj) {
 // Migas de pan localizadas para una página interna
 function breadcrumbLd(pageKey, lang) {
   const c = CRUMB[lang] || CRUMB.es;
+  const items = [{ "@type": "ListItem", "position": 1, "name": c.inicio, "item": pageUrl("", lang) }];
+  // páginas hijas (servicios/xxx): se intercala el nivel padre
+  if (pageKey.includes("/")) {
+    const parent = pageKey.split("/")[0];
+    items.push({ "@type": "ListItem", "position": 2, "name": c[parent] || parent, "item": pageUrl(parent, lang) });
+  }
+  items.push({ "@type": "ListItem", "position": items.length + 1, "name": c[pageKey] || pageKey, "item": pageUrl(pageKey, lang) });
+  return { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items };
+}
+
+// Service de una página propia de servicio (poda en altura, tala controlada)
+function servicePageLd(pageKey, lang) {
+  const sp = SERVICE_PAGES[pageKey];
   return {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": c.inicio, "item": pageUrl("", lang) },
-      { "@type": "ListItem", "position": 2, "name": c[pageKey] || pageKey, "item": pageUrl(pageKey, lang) }
+    "@type": "Service",
+    "@id": `${SITE}/${pageKey}/#service`,
+    "name": sp.name[lang] || sp.name.es,
+    "serviceType": sp.name[lang] || sp.name.es,
+    "description": sp.desc[lang] || sp.desc.es,
+    "url": pageUrl(pageKey, lang),
+    "image": `${SITE}${sp.image}`,
+    "provider": { "@id": `${SITE}/#business` },
+    "areaServed": [
+      { "@type": "City", "name": "Lesaka" },
+      { "@type": "City", "name": "Bera" },
+      { "@type": "AdministrativeArea", "name": "Bortziri / Cinco Villas" },
+      { "@type": "State", "name": "Navarra" },
+      { "@type": "AdministrativeArea", "name": AREA_SERVED[lang] || AREA_SERVED.es }
     ]
   };
 }
@@ -468,9 +564,12 @@ function serviceLd(lang) {
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Servicios de arboricultura",
-      "itemListElement": (SERVICES[lang] || SERVICES.es).map(name => ({
-        "@type": "Offer", "itemOffered": { "@type": "Service", "name": name }
-      }))
+      "itemListElement": (SERVICES[lang] || SERVICES.es).map((name, i) => {
+        const own = ["servicios/tala-controlada", "servicios/poda-en-altura"][i];
+        const item = { "@type": "Service", "name": name };
+        if (own) { item["@id"] = `${SITE}/${own}/#service`; item.url = pageUrl(own, lang); }
+        return { "@type": "Offer", "itemOffered": item };
+      })
     }
   };
 }
@@ -552,6 +651,8 @@ function buildJsonLd(pageKey, lang) {
     blocks = [websiteLd(lang), businessLd(lang), serviceLd(lang)];
   } else if (pageKey === "servicios") {
     blocks = [breadcrumbLd("servicios", lang), faqLd(lang)];
+  } else if (SERVICE_PAGES[pageKey]) {
+    blocks = [breadcrumbLd(pageKey, lang), servicePageLd(pageKey, lang)];
   } else if (pageKey === "nosotros") {
     blocks = [breadcrumbLd("nosotros", lang), organizationLd(lang)];
   } else if (pageKey === "contacto") {
@@ -637,8 +738,9 @@ function buildLangPage(srcFile, pageKey, lang) {
   const ogLocale = { es: "es_ES", eu: "eu_ES", fr: "fr_FR", en: "en_GB" }[lang];
   html = html.replace(/(<meta property="og:locale" content=")[^"]*(")/, `$1${ogLocale}$2`);
 
-  // 7) rutas (BASE + prefijo idioma)
+  // 7) rutas (BASE + prefijo idioma) y WhatsApp en el idioma de la página
   html = applyBase(html, L.dir);
+  html = applyWa(html, lang);
 
   return html;
 }
@@ -675,6 +777,7 @@ function buildEsPage(srcFile, pageKey) {
   html = html.replace(/\s*<link rel="alternate" hreflang="[^"]*" href="[^"]*">/g, "");
   html = html.replace(/(<link rel="canonical"[^>]*>)/, `$1\n${hreflang}`);
   html = applyBase(html, "");
+  html = applyWa(html, "es");
   return html;
 }
 
@@ -735,14 +838,15 @@ if (fs.existsSync(nf)) {
   const P = partials("es", "");
   for (const name of Object.keys(P)) html = inject(html, name, P[name]);
   html = applyBase(html, "");
+  html = applyWa(html, "es");
   writeOut(nf, html);
 }
 
 // 4) sitemap.xml multiidioma con hreflang
 (function buildSitemap() {
   const today = new Date().toISOString().slice(0, 10);
-  const priority = { "": "1.0", "servicios": "0.9", "nosotros": "0.8", "galeria": "0.7", "contacto": "0.9" };
-  const inSitemap = ["", "servicios", "nosotros", "galeria", "contacto"]; // legales fuera (noindex)
+  const priority = { "": "1.0", "servicios": "0.9", "servicios/poda-en-altura": "0.9", "servicios/tala-controlada": "0.9", "nosotros": "0.8", "galeria": "0.7", "contacto": "0.9" };
+  const inSitemap = ["", "servicios", "servicios/poda-en-altura", "servicios/tala-controlada", "nosotros", "galeria", "contacto"]; // legales fuera (noindex)
   // fecha local YYYY-MM-DD (evita el desfase UTC de toISOString en husos +N)
   const ymdLocal = (d) => {
     const p = (n) => String(n).padStart(2, "0");

@@ -272,10 +272,13 @@
       const link = e.target.closest ? e.target.closest("a[href]") : null;
       if (!link || typeof window.gtag !== "function") return;
       const href = link.getAttribute("href") || "";
+      // página desde la que se contacta y servicio (poda / tala / general): así se
+      // ve qué página trae llamadas y qué tipo de trabajo pide cada WhatsApp
+      const pagina = location.pathname;
       if (href.indexOf("tel:") === 0) {
-        window.gtag("event", "llamada_telefono", { numero: href.replace("tel:", ""), transport_type: "beacon" });
+        window.gtag("event", "llamada_telefono", { numero: href.replace("tel:", ""), pagina: pagina, transport_type: "beacon" });
       } else if (href.indexOf("wa.me") !== -1 || href.indexOf("api.whatsapp.com") !== -1) {
-        window.gtag("event", "clic_whatsapp", { transport_type: "beacon" });
+        window.gtag("event", "clic_whatsapp", { servicio: link.getAttribute("data-wa") || "general", pagina: pagina, transport_type: "beacon" });
       } else if (href.indexOf("mailto:") === 0) {
         window.gtag("event", "clic_email", { transport_type: "beacon" });
       } else if (href.indexOf("instagram.com") !== -1) {

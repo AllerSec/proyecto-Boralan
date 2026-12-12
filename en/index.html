@@ -68,7 +68,7 @@
   <link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/img/hero-trepa-doble-arbol-full.webp" imagesrcset="/assets/img/hero-trepa-doble-arbol-480.webp 480w, /assets/img/hero-trepa-doble-arbol-768.webp 768w, /assets/img/hero-trepa-doble-arbol-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/styles.css?v=4">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=5">
 
   <script>document.documentElement.classList.remove('no-js');</script>
 
@@ -253,14 +253,18 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Controlled felling of large trees"
+          "name": "Controlled felling of large trees",
+          "@id": "https://boralan.eus/servicios/tala-controlada/#service",
+          "url": "https://boralan.eus/en/servicios/tala-controlada/"
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Pruning at height by climbing"
+          "name": "Pruning at height by climbing",
+          "@id": "https://boralan.eus/servicios/poda-en-altura/#service",
+          "url": "https://boralan.eus/en/servicios/poda-en-altura/"
         }
       },
       {
@@ -338,7 +342,7 @@
             <img class="hero__slide-img" width="1600" height="900"
               src="/assets/img/hero-trepa-doble-arbol-full.webp"
               srcset="/assets/img/hero-trepa-doble-arbol-480.webp 480w, /assets/img/hero-trepa-doble-arbol-768.webp 768w, /assets/img/hero-trepa-doble-arbol-1600.webp 1600w"
-              sizes="100vw" alt="Dos arboristas de Boralan trepando árboles de gran altura para una tala controlada" fetchpriority="high" decoding="async">
+              sizes="100vw" alt="Two Boralan arborists climbing tall trees for a controlled felling" fetchpriority="high" decoding="async">
           </figure>
           <figure class="hero__slide">
             <img class="hero__slide-img" width="1600" height="900"
@@ -368,7 +372,7 @@
             <img class="hero__slide-img" width="1600" height="900"
               data-src="/assets/img/equipo-tocon-montana-full.webp"
               data-srcset="/assets/img/equipo-tocon-montana-480.webp 480w, /assets/img/equipo-tocon-montana-768.webp 768w, /assets/img/equipo-tocon-montana-full.webp 1600w"
-              sizes="100vw" alt="El equipo de Boralan sobre el tocón de un árbol talado en la montaña" loading="lazy" decoding="async">
+              sizes="100vw" alt="The Boralan team on the stump of a felled tree in the mountains" loading="lazy" decoding="async">
           </figure>
         </div>
         <div class="hero__divider" aria-hidden="true"></div>
@@ -378,11 +382,15 @@
         </div>
       </div>
       <div class="container hero__content">
-        <p class="eyebrow" data-hero-reveal>Tree removal & pruning at height · Basque Country</p>
+        <p class="eyebrow" data-hero-reveal>Pruning at height and controlled felling · Lesaka, Navarre</p>
         <h1 class="hero__title">
           <span class="line"><span class="line__inner" data-hero-reveal>We climb where</span></span>
           <span class="line"><span class="line__inner accent" data-hero-reveal>others can't reach</span></span>
         </h1>
+        <ul class="hero__proof" role="list">
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>We work where machinery can't get in</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Controlled dismantling, piece by piece</li>
+        </ul>
         <h2 class="hero__subtitle" data-hero-reveal>Tree felling and pruning company in Navarre, Gipuzkoa and the whole Basque Country</h2>
         <p class="hero__lead" data-hero-reveal>
           Specialists in controlled felling and pruning of large trees in areas machinery can't reach. Climbing techniques and controlled dismantling. We cut costs without compromising safety.
@@ -437,7 +445,7 @@
             <div class="service-card__body">
               <h3>Controlled felling</h3>
               <p>Felling large trees piece by piece, with no risk to nearby houses, fences or installations.</p>
-              <a class="service-card__foot" href="/en/servicios/">Learn more
+              <a class="service-card__foot" href="/en/servicios/tala-controlada/">See controlled felling
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -451,7 +459,7 @@
             <div class="service-card__body">
               <h3>Pruning at height</h3>
               <p>Climbing techniques to prune the canopy precisely, improving the tree's health and safety.</p>
-              <a class="service-card__foot" href="/en/servicios/">Learn more
+              <a class="service-card__foot" href="/en/servicios/poda-en-altura/">See pruning at height
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -465,7 +473,7 @@
             <div class="service-card__body">
               <h3>Inaccessible areas</h3>
               <p>We work where machinery can't reach. We cut costs by avoiding cranes and heavy equipment.</p>
-              <a class="service-card__foot" href="/en/servicios/">Learn more
+              <a class="service-card__foot" href="/en/servicios/#zonas-inaccesibles">Learn more
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -473,12 +481,12 @@
 
           <article class="card service-card" data-reveal-item data-tilt="4">
             <div class="media">
-              <img src="/assets/img/tala-junto-edificacion-4x3-768.webp" srcset="/assets/img/tala-junto-edificacion-4x3-480.webp 480w, /assets/img/tala-junto-edificacion-4x3-672.webp 672w, /assets/img/tala-junto-edificacion-4x3-768.webp 768w, /assets/img/tala-junto-edificacion-4x3-960.webp 960w" sizes="(max-width: 639px) 92vw, (max-width: 1099px) 46vw, 290px" width="768" height="576" loading="lazy" alt="Detalle de la técnica de trepa con polea sujeta al tronco">
+              <img src="/assets/img/tala-junto-edificacion-4x3-768.webp" srcset="/assets/img/tala-junto-edificacion-4x3-480.webp 480w, /assets/img/tala-junto-edificacion-4x3-672.webp 672w, /assets/img/tala-junto-edificacion-4x3-768.webp 768w, /assets/img/tala-junto-edificacion-4x3-960.webp 960w" sizes="(max-width: 639px) 92vw, (max-width: 1099px) 46vw, 290px" width="768" height="576" loading="lazy" alt="Close-up of the climbing technique with a pulley fixed to the trunk">
             </div>
             <div class="service-card__body">
               <h3>Waste management</h3>
               <p>We handle the pruning and felling debris. We leave the area clean and tidy.</p>
-              <a class="service-card__foot" href="/en/servicios/">Learn more
+              <a class="service-card__foot" href="/en/servicios/#gestion-residuos">Learn more
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -527,7 +535,7 @@
             </div>
           </div>
           <div class="split__media split__media--tall" data-reveal data-reveal-y="60">
-            <img src="/assets/img/equipo-tocon-montana-full.webp" srcset="/assets/img/equipo-tocon-montana-480.webp 480w, /assets/img/equipo-tocon-montana-768.webp 768w, /assets/img/equipo-tocon-montana-full.webp 899w" sizes="(max-width: 899px) 100vw, 50vw" width="899" height="1321" loading="lazy" alt="El equipo de Boralan sobre el tocón de un árbol talado, con la motosierra, en la montaña">
+            <img src="/assets/img/equipo-tocon-montana-full.webp" srcset="/assets/img/equipo-tocon-montana-480.webp 480w, /assets/img/equipo-tocon-montana-768.webp 768w, /assets/img/equipo-tocon-montana-full.webp 899w" sizes="(max-width: 899px) 100vw, 50vw" width="899" height="1321" loading="lazy" alt="The Boralan team on the stump of a felled tree, with the chainsaw, in the mountains">
             <div class="split__sticker">Lesaka, Navarre <span>Bortziri · Cinco Villas</span></div>
           </div>
         </div>
@@ -539,8 +547,8 @@
       <div class="container">
         <div class="section-head section-head--center" data-reveal>
           <p class="eyebrow">In the media</p>
-          <h2>Salimos en la televisión.</h2>
-          <p>Nuestro trabajo en altura llamó la atención de la televisión de Navarra y el País Vasco.</p>
+          <h2>We've been on TV.</h2>
+          <p>Our work at height caught the attention of television in Navarre and the Basque Country.</p>
         </div>
 
         <div class="split" data-reveal>
@@ -566,18 +574,18 @@
     <section class="section">
       <div class="container">
         <div class="press" data-reveal>
-          <a class="press__clip" href="https://www.diariodenavarra.es/noticias/negocios/dn-management/emprendedores/2026/02/14/tres-jovenes-emprenden-altura-mayoria-dicen-locos-810130-91.html" target="_blank" rel="noopener" aria-label="Leer el reportaje completo en Diario de Navarra">
+          <a class="press__clip" href="https://www.diariodenavarra.es/noticias/negocios/dn-management/emprendedores/2026/02/14/tres-jovenes-emprenden-altura-mayoria-dicen-locos-810130-91.html" target="_blank" rel="noopener" aria-label="Read the full article in Diario de Navarra">
             <img src="/assets/img/diario-navarra-articulo-1600.webp"
               srcset="/assets/img/diario-navarra-articulo-480.webp 480w, /assets/img/diario-navarra-articulo-768.webp 768w, /assets/img/diario-navarra-articulo-1600.webp 1600w"
               sizes="(min-width: 900px) 54vw, 100vw" width="2018" height="1420" loading="lazy" decoding="async"
-              alt="Reportaje sobre Boralan en el Diario de Navarra: «Tres jóvenes que emprenden en altura»">
+              alt="Feature on Boralan in Diario de Navarra: “Three young people starting a business at height”">
           </a>
           <div class="press__body">
-            <span class="eyebrow">En prensa</span>
+            <span class="eyebrow">In the press</span>
             <img class="press__logo" src="/assets/img/diario-de-navarra-logo.webp" width="200" height="200" alt="Diario de Navarra" loading="lazy">
-            <blockquote class="press__quote">«La mayoría dicen que estamos locos».</blockquote>
-            <p>El Diario de Navarra nos dedicó un reportaje: tres jóvenes de Lesaka que decidimos emprender subiendo donde otros no llegan.</p>
-            <a class="btn btn--ghost" href="https://www.diariodenavarra.es/noticias/negocios/dn-management/emprendedores/2026/02/14/tres-jovenes-emprenden-altura-mayoria-dicen-locos-810130-91.html" target="_blank" rel="noopener">Leer el reportaje
+            <blockquote class="press__quote">“Most people say we're crazy.”</blockquote>
+            <p>Diario de Navarra ran a feature on us: three young people from Lesaka who decided to start a business by climbing where others can't reach.</p>
+            <a class="btn btn--ghost" href="https://www.diariodenavarra.es/noticias/negocios/dn-management/emprendedores/2026/02/14/tres-jovenes-emprenden-altura-mayoria-dicen-locos-810130-91.html" target="_blank" rel="noopener">Read the article
               <svg class="btn__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
@@ -590,7 +598,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <p class="eyebrow">@boralan04</p>
-          <h2>Síguenos.</h2>
+          <h2>Follow us.</h2>
           <p>We film our jobs with a GoPro from the top of the tree. Over 7,000 people already follow us.</p>
         </div>
         <div class="social-links" data-reveal>
@@ -599,16 +607,16 @@
         </div>
         <div class="ig-strip" data-reveal-group>
           <a href="https://www.instagram.com/boralan04/" target="_blank" rel="noopener" data-reveal-item aria-label="View Boralan's Instagram profile">
-            <img src="/assets/img/trepa-copa-arbol-480.webp" width="480" height="600" loading="lazy" alt="Podador trepando hasta la copa de un árbol">
+            <img src="/assets/img/trepa-copa-arbol-480.webp" width="480" height="600" loading="lazy" alt="Tree surgeon climbing to the crown of a tree">
           </a>
           <a href="https://www.instagram.com/boralan04/" target="_blank" rel="noopener" data-reveal-item aria-label="View Boralan's Instagram profile">
-            <img src="/assets/img/poda-altura-roble-480.webp" width="480" height="600" loading="lazy" alt="Poda en altura sobre un gran roble">
+            <img src="/assets/img/poda-altura-roble-480.webp" width="480" height="600" loading="lazy" alt="Pruning at height on a large oak">
           </a>
           <a href="https://www.instagram.com/boralan04/" target="_blank" rel="noopener" data-reveal-item aria-label="View Boralan's Instagram profile">
-            <img src="/assets/img/trepa-rio-puente-lesaka-480.webp" width="480" height="646" loading="lazy" alt="Trepa de un árbol junto al río y el puente de Lesaka">
+            <img src="/assets/img/trepa-rio-puente-lesaka-480.webp" width="480" height="646" loading="lazy" alt="Climbing a tree by the river and the bridge in Lesaka">
           </a>
           <a href="https://www.instagram.com/boralan04/" target="_blank" rel="noopener" data-reveal-item aria-label="View Boralan's Instagram profile">
-            <img src="/assets/img/tecnica-trepa-polea-480.webp" width="480" height="637" loading="lazy" alt="Detalle de la técnica de trepa con polea">
+            <img src="/assets/img/tecnica-trepa-polea-480.webp" width="480" height="637" loading="lazy" alt="Close-up of the climbing technique with a pulley">
           </a>
         </div>
       </div>
@@ -619,7 +627,7 @@
       <div class="container">
         <div class="cta-banner" data-reveal>
           <div class="cta-banner__bg">
-            <img src="/assets/img/equipo-boralan-retrato-1200.webp" srcset="/assets/img/equipo-boralan-retrato-480.webp 480w, /assets/img/equipo-boralan-retrato-768.webp 768w, /assets/img/equipo-boralan-retrato-1200.webp 1200w" sizes="(max-width: 1240px) 100vw, 1240px" width="1200" height="800" loading="lazy" alt="Retrato del equipo de Boralan con sus motosierras">
+            <img src="/assets/img/equipo-boralan-retrato-1200.webp" srcset="/assets/img/equipo-boralan-retrato-480.webp 480w, /assets/img/equipo-boralan-retrato-768.webp 768w, /assets/img/equipo-boralan-retrato-1200.webp 1200w" sizes="(max-width: 1240px) 100vw, 1240px" width="1200" height="800" loading="lazy" alt="Portrait of the Boralan team with their chainsaws">
           </div>
           <div class="cta-banner__inner">
             <p class="eyebrow">Got a tricky tree?</p>
@@ -682,7 +690,7 @@
   </footer>
   <!--#/FOOTER#-->
   <!--#WHATSAPP#-->
-  <a class="wa-float" href="https://wa.me/34628850027?text=Hola%2C%20he%20visto%20vuestra%20web%20y%20quer%C3%ADa%20pedir%20un%20presupuesto%20para%20un%20trabajo%20de%20poda%20o%20tala." target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
+  <a class="wa-float" data-wa="general" href="https://wa.me/34628850027?text=Hello%2C%20I've%20seen%20your%20website%20and%20I'd%20like%20a%20quote%20for%20a%20pruning%20or%20felling%20job.%20Town%3A%20%0AI'm%20sending%20two%20photos%3A%20the%20whole%20tree%20and%20its%20surroundings." target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
     <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.7l8-2.1c2.3 1.3 5 1.9 7.7 1.9 8.6 0 15.6-7 15.6-15.6S24.6.4 16 .4zm0 28.5c-2.5 0-4.9-.7-7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a12.9 12.9 0 0 1-2-6.9C2.8 8.7 8.7 2.9 16 2.9S29.2 8.7 29.2 16 23.3 28.9 16 28.9zm7.2-9.6c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.6-.9-.7h-.7c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 2.9 0 1.7 1.2 3.4 1.4 3.6.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.2-.7-.4z"/></svg>
   </a>
   <!--#/WHATSAPP#-->
@@ -754,7 +762,7 @@
       if (loaded) return; loaded = true;
       load("/assets/js/gsap.min.js")
         .then(function () { return load("/assets/js/ScrollTrigger.min.js"); })
-        .then(function () { return load("/assets/js/main.js?v=4"); });
+        .then(function () { return load("/assets/js/main.js?v=5"); });
     };
     ["pointerdown", "touchstart", "keydown", "wheel", "scroll", "mousemove"].forEach(function (ev) {
       window.addEventListener(ev, boot, { once: true, passive: true });

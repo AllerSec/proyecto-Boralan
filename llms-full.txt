@@ -27,9 +27,11 @@ Este documento contiene la información completa y autocontenida del negocio par
 Boralan ofrece cuatro servicios principales:
 
 ### 1. Talas controladas
+Página propia: https://boralan.eus/servicios/tala-controlada/
 Apeo de grandes árboles **trozo a trozo**, desmontando el árbol por partes desde arriba mediante trepa, sin riesgo para casas, vallados, instalaciones u otros elementos cercanos. Es la solución para árboles de gran porte situados junto a edificaciones o estructuras donde una caída completa sería peligrosa.
 
 ### 2. Podas en altura mediante trepa
+Página propia: https://boralan.eus/servicios/poda-en-altura/
 Poda de árboles en altura accediendo a la copa mediante técnicas de trepa, con certificación oficial en trabajos en altura. Permite intervenir en ramas y copas elevadas con precisión y seguridad.
 
 ### 3. Trabajos en zonas inaccesibles
@@ -130,6 +132,8 @@ El sitio está disponible en cuatro idiomas. El idioma por defecto (x-default) e
 ### Páginas principales (versión en español)
 - Inicio: https://boralan.eus/
 - Servicios: https://boralan.eus/servicios/
+- Poda en altura: https://boralan.eus/servicios/poda-en-altura/
+- Tala controlada: https://boralan.eus/servicios/tala-controlada/
 - Nosotros: https://boralan.eus/nosotros/
 - Galería: https://boralan.eus/galeria/
 - Contacto: https://boralan.eus/contacto/

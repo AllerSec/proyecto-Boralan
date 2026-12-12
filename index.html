@@ -68,7 +68,7 @@
   <link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/img/hero-trepa-doble-arbol-full.webp" imagesrcset="/assets/img/hero-trepa-doble-arbol-480.webp 480w, /assets/img/hero-trepa-doble-arbol-768.webp 768w, /assets/img/hero-trepa-doble-arbol-1600.webp 1600w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="/assets/css/styles.css?v=4">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=5">
 
   <script>document.documentElement.classList.remove('no-js');</script>
 
@@ -253,14 +253,18 @@
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Tala controlada de grandes árboles"
+          "name": "Tala controlada de grandes árboles",
+          "@id": "https://boralan.eus/servicios/tala-controlada/#service",
+          "url": "https://boralan.eus/servicios/tala-controlada/"
         }
       },
       {
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "Poda en altura mediante trepa"
+          "name": "Poda en altura mediante trepa",
+          "@id": "https://boralan.eus/servicios/poda-en-altura/#service",
+          "url": "https://boralan.eus/servicios/poda-en-altura/"
         }
       },
       {
@@ -378,11 +382,15 @@
         </div>
       </div>
       <div class="container hero__content">
-        <p class="eyebrow" data-hero-reveal>Tala y poda en altura · Toda Euskal Herria</p>
+        <p class="eyebrow" data-hero-reveal>Poda en altura y tala controlada · Lesaka, Navarra</p>
         <h1 class="hero__title">
           <span class="line"><span class="line__inner" data-hero-reveal>Subimos donde</span></span>
           <span class="line"><span class="line__inner accent" data-hero-reveal>otros no llegan</span></span>
         </h1>
+        <ul class="hero__proof" role="list">
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Trabajamos donde no entra la maquinaria</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Apeos controlados, trozo a trozo</li>
+        </ul>
         <h2 class="hero__subtitle" data-hero-reveal>Empresa de tala y poda de árboles en Navarra, Gipuzkoa y toda Euskal Herria</h2>
         <p class="hero__lead" data-hero-reveal>
           Especialistas en talas controladas y podas de grandes árboles en zonas inaccesibles
@@ -438,7 +446,7 @@
             <div class="service-card__body">
               <h3>Talas controladas</h3>
               <p>Apeo de grandes árboles trozo a trozo, sin riesgo para casas, vallados ni instalaciones cercanas.</p>
-              <a class="service-card__foot" href="/servicios/">Más información
+              <a class="service-card__foot" href="/servicios/tala-controlada/">Ver tala controlada
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -452,7 +460,7 @@
             <div class="service-card__body">
               <h3>Podas en altura</h3>
               <p>Técnicas de trepa para podar la copa con precisión, mejorando la salud y la seguridad del árbol.</p>
-              <a class="service-card__foot" href="/servicios/">Más información
+              <a class="service-card__foot" href="/servicios/poda-en-altura/">Ver poda en altura
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -466,7 +474,7 @@
             <div class="service-card__body">
               <h3>Zonas inaccesibles</h3>
               <p>Trabajamos donde no llega la maquinaria. Abaratamos costes al no necesitar grúas ni grandes medios.</p>
-              <a class="service-card__foot" href="/servicios/">Más información
+              <a class="service-card__foot" href="/servicios/#zonas-inaccesibles">Más información
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -479,7 +487,7 @@
             <div class="service-card__body">
               <h3>Gestión de residuos</h3>
               <p>Nos encargamos de los restos de poda y tala. Dejamos la zona limpia y lista.</p>
-              <a class="service-card__foot" href="/servicios/">Más información
+              <a class="service-card__foot" href="/servicios/#gestion-residuos">Más información
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -683,7 +691,7 @@
   </footer>
   <!--#/FOOTER#-->
   <!--#WHATSAPP#-->
-  <a class="wa-float" href="https://wa.me/34628850027?text=Hola%2C%20he%20visto%20vuestra%20web%20y%20quer%C3%ADa%20pedir%20un%20presupuesto%20para%20un%20trabajo%20de%20poda%20o%20tala." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <a class="wa-float" data-wa="general" href="https://wa.me/34628850027?text=Hola%2C%20he%20visto%20vuestra%20web%20y%20quiero%20pedir%20presupuesto%20para%20un%20trabajo%20de%20poda%20o%20tala.%20Municipio%3A%20%0AOs%20mando%20dos%20fotos%3A%20una%20del%20%C3%A1rbol%20entero%20y%20otra%20del%20entorno." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
     <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 .4C7.4.4.4 7.4.4 16c0 2.8.7 5.5 2.1 7.9L.3 31.7l8-2.1c2.3 1.3 5 1.9 7.7 1.9 8.6 0 15.6-7 15.6-15.6S24.6.4 16 .4zm0 28.5c-2.5 0-4.9-.7-7-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a12.9 12.9 0 0 1-2-6.9C2.8 8.7 8.7 2.9 16 2.9S29.2 8.7 29.2 16 23.3 28.9 16 28.9zm7.2-9.6c-.4-.2-2.3-1.1-2.7-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.3-1.2 1.5-.2.2-.4.3-.8.1-.4-.2-1.7-.6-3.2-2-1.2-1-2-2.4-2.2-2.8-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.9-.3-.8-.6-.6-.9-.7h-.7c-.2 0-.6.1-.9.5-.3.4-1.2 1.2-1.2 2.9 0 1.7 1.2 3.4 1.4 3.6.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.2-.7-.4z"/></svg>
   </a>
   <!--#/WHATSAPP#-->
@@ -755,7 +763,7 @@
       if (loaded) return; loaded = true;
       load("/assets/js/gsap.min.js")
         .then(function () { return load("/assets/js/ScrollTrigger.min.js"); })
-        .then(function () { return load("/assets/js/main.js?v=4"); });
+        .then(function () { return load("/assets/js/main.js?v=5"); });
     };
     ["pointerdown", "touchstart", "keydown", "wheel", "scroll", "mousemove"].forEach(function (ev) {
       window.addEventListener(ev, boot, { once: true, passive: true });

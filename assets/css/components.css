@@ -881,3 +881,57 @@ html.no-js [data-hero-reveal] { transform: none; animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .faq__item, .faq__q::after { transition: none; }
 }
+
+/* ==========================================================================
+   Hero: sellos de lo que nos diferencia (visibles antes de los servicios)
+   ========================================================================== */
+.hero__proof {
+  margin-top: var(--sp-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem .6rem;
+  list-style: none;
+  padding: 0;
+}
+.hero__proof li {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding: .5em .95em;
+  border-radius: var(--radius-pill);
+  background: rgba(11, 13, 12, .62);
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  color: var(--c-bone);
+  font-size: var(--step-0);
+  font-weight: 600;
+  line-height: 1.2;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.hero__proof svg { width: 1.05em; height: 1.05em; flex: none; color: var(--accent); }
+
+/* ==========================================================================
+   Caja de presupuesto por WhatsApp (municipio + dos fotos, desde sitio seguro)
+   ========================================================================== */
+.wa-box {
+  padding: var(--sp-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--c-line);
+}
+.wa-box > * + * { margin-top: var(--sp-2); }
+.wa-box__steps { padding-left: 1.3em; display: grid; gap: .45rem; }
+.wa-box__steps li::marker { color: var(--accent); font-weight: 700; }
+.wa-box__safe {
+  color: var(--text-dim);
+  font-size: var(--step--1);
+  border-left: 3px solid var(--accent);
+  padding-left: .8em;
+}
+.wa-box .hero__actions { margin-top: var(--sp-3); }
+
+/* Trabajo real con pie de foto */
+.case { margin: 0; }
+.case .split__media { border-radius: var(--radius-lg); overflow: hidden; }
+.case figcaption { margin-top: var(--sp-2); color: var(--text-dim); font-size: var(--step--1); }
+.case figcaption strong { color: var(--text); }
